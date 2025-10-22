@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thư gửi Lê Như Anh</title>
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(to bottom right, #ffe0e6, #ff7f91);
+  overflow: hidden;
+}
+
+/* Phong bì 3D */
+#envelope {
+  width: 250px;
+  height: 150px;
+  background: linear-gradient(#ff5c8d, #ff3a6b);
+  border-radius: 10px;
+  margin: 100px auto;
+  position: relative;
+  cursor: pointer;
+  text-align: center;
+  line-height: 150px;
+  color: white;
+  font-weight: bold;
+  font-size: 18px;
+  transition: transform 1s;
+  transform-style: preserve-3d;
+  perspective: 1000px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+#envelope.open { transform: rotateX(-180deg); }
+
+/* Nội dung thư */
+#letter {
+  max-width: 700px;
+  margin: 50px auto;
+  background: #ffffffcc;
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+  display: none;
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+}
+
+/* Trang thư */
+.page { 
+  display: none; 
+  transform: translateY(50px);
+  opacity: 0;
+  transition: all 0.6s ease;
+}
+.page.active { transform: translateY(0); opacity: 1; }
+
+/* Typewriter */
+.typewriter p span { opacity: 0; display: inline-block; }
+
+/* Tim bay */
+.floating-heart {
+  position: absolute;
+  font-size: 24px;
+  color: #e63946;
+  animation: floatUp 6s linear infinite;
+  pointer-events: none;
+}
+@keyframes floatUp {
+  0% { transform: translateY(0) scale(1); opacity: 1; }
+  100% { transform: translateY(-800px) scale(1.5); opacity: 0; }
+}
+
+/* Sparkle */
+.sparkle {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: #fff0f5;
+  border-radius: 50%;
+  opacity: 0.8;
+  animation: sparkleMove 4s linear infinite;
+}
+@keyframes sparkleMove {
+  0% {transform: translateY(0) scale(0.5); opacity:1;}
+  50% {transform: translateY(-50px) scale(1); opacity:0.5;}
+  100% {transform: translateY(0) scale(0.5); opacity:1;}
+}
+
+#nextBtn { display: block; margin: 20px auto; padding: 10px 20px; font-size: 16px; cursor: pointer; border-radius: 8px; border: none; background: #ff5c8d; color: white; }
+</style>
+</head>
+<body>
+
+<div id="envelope">📩 Chạm mở thư</div>
+
+<div id="letter" class="typewriter">
+  <!-- Trang 1 -->
+  <div class="page">
+    <p>Anh à,</p>
+    <p>Sau tất cả, em vẫn chọn ngồi lại để viết những dòng này — không phải để trách, mà để nói cho anh biết… em vẫn muốn cho mình và anh một cơ hội nữa ❤️</p>
+  </div>
+  <!-- Trang 2 -->
+  <div class="page">
+    <p>Em không phủ nhận là em buồn, em tổn thương khi biết anh giấu em chuyện đó 😢. Nhưng hơn hết, em buồn vì mình từng tin rằng giữa hai đứa — đã không còn gì phải giấu.</p>
+    <p>Chỉ là, nếu có thể, em mong lần sau anh đừng chọn cách <b>“giấu”</b> 🙏, vì với em, trung thực đôi khi đau, nhưng giấu giếm luôn khiến người ta mất niềm tin.</p>
+  </div>
+  <!-- Trang 3 -->
+  <div class="page">
+    <p><b>Điệp khúc Just Say Hello:</b> You know I wanna be your destiny, so please just say hello ❤️</p>
+    <p id="postscript" style="opacity:0;"><i>Tái bút: Xin lỗi... vợ yêu chồng nhiều lắm 💌</i></p>
+  </div>
+  <button id="nextBtn">Trang tiếp theo →</button>
+</div>
+
+<script>
+// Hiển thị trang theo step
+const pages = document.querySelectorAll('#letter .page');
+let currentPage = 0;
+
+document.getElementById('envelope').addEventListener('click', () => {
+  const env = document.getElementById('envelope');
+  env.classList.add('open');
+  setTimeout(() => {
+    env.style.display = 'none';
+    document.getElementById('letter').style.display = 'block';
+    showPage(currentPage);
+    typeWriter(pages[currentPage]);
+  }, 1000);
+});
+
+function showPage(index){
+  pages.forEach((page,i)=> page.classList.remove('active'));
+  pages[index].classList.add('active');
+  if(index === pages.length-1) document.getElementById('nextBtn').style.display = 'none';
+  else document.getElementById('nextBtn').style.display = 'block';
+}
+
+// Next button
+document.getElementById('nextBtn').addEventListener('click', ()=>{
+  if(currentPage < pages.length-1){
+    currentPage++;
+    showPage(currentPage);
+    typeWriter(pages[currentPage]);
+  }
+});
+
+// Typewriter effect
+function typeWriter(page){
+  const paragraphs = page.querySelectorAll('p');
+  paragraphs.forEach((p, idx) => {
+    const text = p.textContent;
+    p.textContent = '';
+    for(let i=0;i<text.length;i++){
+      const span = document.createElement('span');
+      span.textContent = text[i];
+      p.appendChild(span);
+    }
+    let index = 0;
+    const interval = setInterval(()=>{
+      const span = p.querySelectorAll('span')[index];
+      span.style.opacity = 1;
+      index++;
+      if(index>=text.length){
+        clearInterval(interval);
+        if(idx === paragraphs.length - 2){
+          setTimeout(()=>{
+            document.getElementById('postscript').style.transition = 'opacity 2s';
+            document.getElementById('postscript').style.opacity = 1;
+          }, 1000);
+        }
+      }
+    },30);
+  });
+}
+
+// Tim bay
+setInterval(()=>{
+  const heart = document.createElement('div');
+  heart.classList.add('floating-heart');
+  heart.style.left = Math.random()*window.innerWidth+'px';
+  heart.style.fontSize = (20+Math.random()*20)+'px';
+  heart.textContent='❤️';
+  document.body.appendChild(heart);
+  setTimeout(()=>{heart.remove();},6000);
+},500);
+
+// Sparkle
+setInterval(()=>{
+  const sparkle = document.createElement('div');
+  sparkle.classList.add('sparkle');
+  sparkle.style.left=Math.random()*window.innerWidth+'px';
+  sparkle.style.top=Math.random()*window.innerHeight+'px';
+  document.body.appendChild(sparkle);
+  setTimeout(()=>{sparkle.remove();},4000);
+},300);
+</script>
+
+</body>
+</html>
