@@ -12,6 +12,27 @@ body {
   overflow: hidden;
 }
 
+/* Marquee điệp khúc */
+#marquee {
+  position: fixed;
+  top: 10px;
+  width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  font-size: 18px;
+  color: #fff;
+  font-weight: bold;
+}
+#marquee span {
+  display: inline-block;
+  padding-left: 100%;
+  animation: marquee 15s linear infinite;
+}
+@keyframes marquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-100%); }
+}
+
 /* Phong bì 3D */
 #envelope {
   width: 250px;
@@ -31,9 +52,7 @@ body {
   perspective: 1000px;
   box-shadow: 0 10px 30px rgba(0,0,0,0.3);
 }
-#envelope.open {
-  transform: rotateX(-180deg);
-}
+#envelope.open { transform: rotateX(-180deg); }
 
 /* Nội dung thư */
 #letter {
@@ -46,17 +65,20 @@ body {
   display: none;
   position: relative;
   z-index: 1;
+  overflow: hidden;
 }
 
-/* Chữ xuất hiện dần */
-.typewriter p {
+/* Trang thư */
+.page { 
+  display: none; 
+  transform: translateY(50px);
   opacity: 0;
-  animation: fadeIn 3s forwards;
+  transition: all 0.6s ease;
 }
-@keyframes fadeIn {
-  from {opacity: 0; transform: translateY(20px);}
-  to {opacity: 1; transform: translateY(0);}
-}
+.page.active { transform: translateY(0); opacity: 1; }
+
+/* Typewriter */
+.typewriter p span { opacity: 0; display: inline-block; }
 
 /* Tim bay */
 .floating-heart {
@@ -87,41 +109,43 @@ body {
   100% {transform: translateY(0) scale(0.5); opacity:1;}
 }
 
-.signature {
-  margin-top: 50px;
-  text-align: right;
-  font-style: italic;
-  color: #6d6875;
-  font-size: 1.1em;
-}
+#nextBtn { display: block; margin: 20px auto; padding: 10px 20px; font-size: 16px; cursor: pointer; border-radius: 8px; border: none; background: #ff5c8d; color: white; }
 </style>
 </head>
 <body>
 
+<div id="marquee"><span>🎵 Just Say Hello - You know I wanna be your destiny 🎵</span></div>
+
 <div id="envelope">📩 Chạm mở thư</div>
 
 <div id="letter" class="typewriter">
-  <h2>Gửi Lê Như Anh — từ người vợ khổ nhất thế giới này 💌</h2>
-  <p>Anh à,</p>
-  <p>Sau tất cả, em vẫn chọn ngồi lại để viết những dòng này — không phải để trách, mà để nói cho anh biết… em vẫn muốn cho mình và anh một cơ hội nữa ❤️</p>
-  <p>Em không phủ nhận là em buồn, em tổn thương khi biết anh giấu em chuyện đó 😢. Nhưng hơn hết, em buồn vì mình từng tin rằng giữa hai đứa — đã không còn gì phải giấu.</p>
-  <p>Em hiểu, ai rồi cũng có những lúc sai, có những điều làm chỉ vì sợ người kia tổn thương. Chỉ là, nếu có thể, em mong lần sau anh đừng chọn cách <b>“giấu”</b> 🙏, vì với em, trung thực đôi khi đau, nhưng giấu giếm luôn khiến người ta mất niềm tin.</p>
-  <p>Em vẫn tin, tình cảm của mình không dễ dàng mà có được, nên em không muốn vì một vết nứt mà vội buông tay. Em chọn <b>tha thứ</b> 💖 — không phải vì yếu đuối, mà vì em tin rằng, khi còn thương, ai cũng xứng đáng có một cơ hội để sửa sai.</p>
-  <p>Nhưng cơ hội này, em không cho để anh dễ dàng quay lại như chưa có gì xảy ra. Em cho — để cả hai có thời gian nhìn lại, để anh hiểu rằng em cần sự chân thành và rõ ràng, còn em cũng cần học lại cách tin tưởng và bình tâm 💕</p>
-  <p>Em không đòi anh phải thay đổi ngay, chỉ mong anh bắt đầu từ những điều nhỏ — đừng để em phải đoán, phải nghi ngờ, phải thấy mình “không đủ” trong tình yêu này 💌</p>
-  <p>Em không cần anh <b>hứa</b> nữa, vì em biết, lời hứa không bằng hành động. Em chỉ cần anh thể hiện bằng cách sống, bằng cách quan tâm, bằng việc đặt em vào đúng vị trí mà em xứng đáng 🌹</p>
-  <p>Còn em, em cũng sẽ cho bản thân thời gian để lắng lại, để học cách yêu mà không tự làm mình đau 💕</p>
-  <p>Nếu sau thời gian này em vẫn cảm nhận được sự cố gắng từ anh, thì em tin — mọi vết nứt đều có thể lành lại. Và tình yêu này vẫn có thể đẹp, chỉ là… nó sẽ không còn ngây ngô như trước, mà sẽ <b>chín chắn, thật lòng và biết trân trọng hơn 🌸</b></p>
-  <p>Em vẫn ở đây, không phải vì không dám rời đi, mà vì em muốn thử tin thêm một lần nữa — rằng <b>anh sẽ không để em phải thất vọng lần sau 💞</b></p>
-  <div class="signature">— Người vợ khổ nhất thế giới này</div>
+  <!-- Trang 1 -->
+  <div class="page">
+    <p>Anh à,</p>
+    <p>Sau tất cả, em vẫn chọn ngồi lại để viết những dòng này — không phải để trách, mà để nói cho anh biết… em vẫn muốn cho mình và anh một cơ hội nữa ❤️</p>
+  </div>
+  <!-- Trang 2 -->
+  <div class="page">
+    <p>Em không phủ nhận là em buồn, em tổn thương khi biết anh giấu em chuyện đó 😢. Nhưng hơn hết, em buồn vì mình từng tin rằng giữa hai đứa — đã không còn gì phải giấu.</p>
+    <p>Chỉ là, nếu có thể, em mong lần sau anh đừng chọn cách <b>“giấu”</b> 🙏, vì với em, trung thực đôi khi đau, nhưng giấu giếm luôn khiến người ta mất niềm tin.</p>
+  </div>
+  <!-- Trang 3 -->
+  <div class="page">
+    <p><b>Điệp khúc Just Say Hello:</b> You know I wanna be your destiny, so please just say hello ❤️</p>
+    <p id="postscript" style="opacity:0;"><i>Tái bút: Xin lỗi... vợ yêu chồng nhiều lắm 💌</i></p>
+  </div>
+  <button id="nextBtn">Trang tiếp theo →</button>
 </div>
 
-<!-- Nhạc nền và âm thanh mở thư -->
-<audio id="music" src="https://www.bensound.com/bensound-music/bensound-sunny.mp3"></audio>
-<audio id="openSound" src="https://freesound.org/data/previews/522/522657_4671047-lq.mp3"></audio>
+<!-- Link âm thanh trực tiếp từ GitHub -->
+<audio id="music" src="https://raw.githubusercontent.com/may-may-demo/thu-lung-linh/main/just_say_hello_chorus.mp3"></audio>
+<audio id="openSound" src="https://raw.githubusercontent.com/may-may-demo/thu-lung-linh/main/click_sound.mp3"></audio>
 
 <script>
-// Click mở thư 3D + nhạc
+// Hiển thị trang theo step
+const pages = document.querySelectorAll('#letter .page');
+let currentPage = 0;
+
 document.getElementById('envelope').addEventListener('click', () => {
   const env = document.getElementById('envelope');
   env.classList.add('open');
@@ -130,29 +154,76 @@ document.getElementById('envelope').addEventListener('click', () => {
     env.style.display = 'none';
     document.getElementById('letter').style.display = 'block';
     document.getElementById('music').play();
+    showPage(currentPage);
+    typeWriter(pages[currentPage]);
   }, 1000);
 });
 
+function showPage(index){
+  pages.forEach((page,i)=> page.classList.remove('active'));
+  pages[index].classList.add('active');
+  if(index === pages.length-1) document.getElementById('nextBtn').style.display = 'none';
+  else document.getElementById('nextBtn').style.display = 'block';
+}
+
+// Next button
+document.getElementById('nextBtn').addEventListener('click', ()=>{
+  if(currentPage < pages.length-1){
+    currentPage++;
+    showPage(currentPage);
+    typeWriter(pages[currentPage]);
+  }
+});
+
+// Typewriter effect
+function typeWriter(page){
+  const paragraphs = page.querySelectorAll('p');
+  paragraphs.forEach((p, idx) => {
+    const text = p.textContent;
+    p.textContent = '';
+    for(let i=0;i<text.length;i++){
+      const span = document.createElement('span');
+      span.textContent = text[i];
+      p.appendChild(span);
+    }
+    let index = 0;
+    const interval = setInterval(()=>{
+      const span = p.querySelectorAll('span')[index];
+      span.style.opacity = 1;
+      index++;
+      if(index>=text.length){
+        clearInterval(interval);
+        if(idx === paragraphs.length - 2){
+          setTimeout(()=>{
+            document.getElementById('postscript').style.transition = 'opacity 2s';
+            document.getElementById('postscript').style.opacity = 1;
+          }, 1000);
+        }
+      }
+    },30);
+  });
+}
+
 // Tim bay
-setInterval(() => {
+setInterval(()=>{
   const heart = document.createElement('div');
   heart.classList.add('floating-heart');
-  heart.style.left = Math.random() * window.innerWidth + 'px';
-  heart.style.fontSize = (20 + Math.random() * 20) + 'px';
-  heart.textContent = '❤️';
+  heart.style.left = Math.random()*window.innerWidth+'px';
+  heart.style.fontSize = (20+Math.random()*20)+'px';
+  heart.textContent='❤️';
   document.body.appendChild(heart);
-  setTimeout(() => { heart.remove(); }, 6000);
-}, 500);
+  setTimeout(()=>{heart.remove();},6000);
+},500);
 
 // Sparkle
-setInterval(() => {
+setInterval(()=>{
   const sparkle = document.createElement('div');
   sparkle.classList.add('sparkle');
-  sparkle.style.left = Math.random() * window.innerWidth + 'px';
-  sparkle.style.top = Math.random() * window.innerHeight + 'px';
+  sparkle.style.left=Math.random()*window.innerWidth+'px';
+  sparkle.style.top=Math.random()*window.innerHeight+'px';
   document.body.appendChild(sparkle);
-  setTimeout(() => { sparkle.remove(); }, 4000);
-}, 300);
+  setTimeout(()=>{sparkle.remove();},4000);
+},300);
 </script>
 
 </body>
